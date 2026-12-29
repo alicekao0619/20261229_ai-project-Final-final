@@ -1,0 +1,77 @@
+/* 8-bit 像素字型：俐方體 11 號（SIL OFL 授權，見 fonts/OFL.txt） */
+@font-face { font-family: 'Cubic11'; src: url('fonts/Cubic_11.woff2') format('woff2'); font-display: swap; }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+  background-color: #121420; color: #fff; touch-action: none;
+  -webkit-user-select: none; user-select: none;
+  font-family: 'Cubic11', 'Microsoft JhengHei', 'PingFang TC', monospace;
+}
+canvas { display: block; image-rendering: pixelated; }
+/* 復古螢幕掃描線 */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,.16) 3px 4px);
+}
+.hidden { display: none !important; }
+button, input { font: inherit; }
+
+/* ---------- 像素風按鈕與視窗 ---------- */
+.btn, .tab {
+  cursor: pointer; border: 3px solid #000; border-radius: 0; color: #fff; background: #2c3461;
+  box-shadow: inset -3px -3px 0 rgba(0,0,0,.35), inset 3px 3px 0 rgba(255,255,255,.2), 0 4px 0 #000;
+  padding: 10px 18px; touch-action: manipulation;
+}
+.btn:active, .tab:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+.btn.primary { background: #0090b8; }
+.tab.active { background: #ffd740; color: #121420; }
+input[type=text] {
+  padding: 8px 10px; border: 3px solid #5a648f; border-radius: 0; background: #0d1220; color: #fff;
+  font-size: 18px; text-align: center; max-width: 220px; user-select: text; -webkit-user-select: text; touch-action: auto;
+}
+.row { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.note { font-size: 13px; color: #a6b1c2; text-align: center; margin: 0; }
+
+#soundBtn { position: fixed; z-index: 12; padding: 0; font-size: 20px; }
+#soundBtn.off { color: #777e99; }
+#soundBtn.off::after { content: ''; position: absolute; left: 15%; top: 46%; width: 70%; height: 3px; background: #ff5252; transform: rotate(-45deg); }
+
+/* 排行榜 / 連線大廳 */
+#panel { position: fixed; inset: 0; overflow-y: auto; touch-action: pan-y; padding: 24px 14px; z-index: 10; display: flex; }
+#panel .box { margin: auto; width: min(100%, 440px); background: #1a1f33; border: 4px solid #000; box-shadow: 0 0 0 3px #00e5ff, 8px 8px 0 3px rgba(0,0,0,.6); padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+#panel h2 { margin: 0; color: #ffd740; font-size: 28px; text-shadow: 3px 3px 0 #000; }
+#panel ol { list-style: none; margin: 0; padding: 0; width: 100%; }
+#panel li { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 10px; padding: 8px; border-bottom: 2px dashed #364166; align-items: center; }
+#panel li small { color: #8e9bae; }
+#roomCode { width: 150px; letter-spacing: .2em; }
+#netStatus { text-align: center; white-space: pre-line; min-height: 24px; font-size: 18px; }
+#netStatus .code { display: block; font-size: 55px; letter-spacing: .2em; color: #ffd740; }
+
+/* 對話框 */
+#dialog { position: fixed; inset: 0; z-index: 20; background: rgba(5,6,20,.75); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.card { width: min(100%, 370px); background: #1a1f33; border: 4px solid #000; box-shadow: 0 0 0 3px #00e5ff; padding: 20px; display: flex; flex-direction: column; gap: 16px; text-align: center; }
+.card h2 { margin: 0; font-size: 33px; color: #ffd740; text-shadow: 3px 3px 0 #000; }
+.card p { margin: 0; white-space: pre-line; line-height: 1.8; }
+.rankname { position: fixed; z-index: 11; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: #ffd740; }
+.rankname input[type=text] { width: 170px; font-size: 16px; padding: 4px; }
+
+/* ---------- 胡鬧任務 ---------- */
+#popupLayer { position: fixed; inset: 0; z-index: 13; pointer-events: none; overflow: hidden; }
+.ad, .chat { position: absolute; pointer-events: auto; border: 4px solid #000; box-shadow: 8px 8px 0 rgba(0,0,0,.55); color: #16161e; }
+.ad { width: min(78%, 300px); background: #fff; animation: pop .25s steps(4); }
+.ad header { display: flex; justify-content: space-between; align-items: center; background: #c8c8d4; border-bottom: 4px solid #000; padding-left: 8px; font-size: 13px; }
+.ad header button { width: 44px; height: 40px; background: #e23b3b; color: #fff; font-size: 22px; border: 0; border-left: 4px solid #000; cursor: pointer; }
+.ad .body { padding: 16px 12px; text-align: center; min-height: 108px; }
+.ad .body b { display: block; font-size: 22px; font-weight: normal; margin-bottom: 8px; }
+.ad p { margin: 0; white-space: pre-line; }
+@keyframes pop { from { transform: scale(.4); } }
+.chat { left: 50%; top: 66px; transform: translateX(-50%); width: min(94%, 360px); max-height: calc(100% - 76px); background: #dfe6f2; display: flex; flex-direction: column; }
+.chat header { background: #3a7d5d; color: #fff; padding: 8px 12px; border-bottom: 4px solid #000; }
+.chat .log { padding: 10px; overflow-y: auto; touch-action: pan-y; display: flex; flex-direction: column; gap: 8px; height: 190px; min-height: 60px; flex-shrink: 1; }
+.chat .msg { align-self: flex-start; max-width: 84%; padding: 6px 10px; background: #fff; border: 2px solid #000; font-size: 14px; word-break: break-word; }
+.chat .msg.me { align-self: flex-end; background: #a8e58c; }
+.chat form { display: flex; gap: 6px; padding: 8px; background: #fff; border-top: 4px solid #000; }
+.chat form input[type=text] { flex: 1; min-width: 0; max-width: none; text-align: left; background: #f1f1f1; color: #16161e; }
+.chat form button { border: 3px solid #000; background: #3a7d5d; color: #fff; padding: 0 16px; cursor: pointer; }
+#hint { position: fixed; z-index: 6; left: 50%; bottom: 8px; transform: translateX(-50%); width: max-content; max-width: 96%; padding: 7px 12px; background: #ffd740; color: #121420; border: 3px solid #000; font-size: 14px; text-align: center; pointer-events: none; }
